@@ -1,0 +1,25 @@
+Aufgabe 2:
+1. Suche nach verzwickten Code:
+bisher :  int maxVacationDays = WORKING_DAYS_PER_WEEK * Employee.BUSINESSDAYS_PER_WEEK / Employee.BUSINESSDAYS_PER_MONTH + EXTRADAYS_FOR_SHIFTERS;  
+neu :  über alle Uralubtage iterieren und prüfen: -welche Urlaube hat der Mitarbeiter genommen?  - war der Urlaub in der Nachtschicht?  - war der Urlaub mindestens eine Woche?
+
+2. Zweck einer Klasse oder Methode entdeckt? → Liste an Dingen anlegen, die schief gehen kann.
+Grenzfälle: 
+- was ist mit schichtarbeitern, die nie in der Nachtschicht Urlaub nehmen -> die verlieren dadurch 2 Tage Urlaub!
+- was ist bei 2*7 Tage hintereinander ? dann +2 oder +1?
+- Grenzfall testen -> 6 Tage == +0 | 7 Tage == +1
+- was genau heißt während der Nachtschicht? (alle Tage in der Nachtschicht? was wenn einer nicht?)
+- wie ist eine Woche definiert (Tage/Werkstage???)(oder von Freitag bis Donnerstag?)
+
+3. Welche Inputs kann man unter Testkontrolle bringen?
+bisher : contract.startDate (LocalDate) | contract.endDate (LocalDate) | asOfDate (LocalDate) | currentUsedHolidays (double)
+Problem : wann wurden die Tage genommen? wie lange war der Urlaub am Stück? war er während einer Nachtschicht? 
+neu : Liste von Urlaubsobjekten?  ändern von :double currentUsedHolidays zu List<VacationEntry>)
+
+
+4. Welche Invarianten haben die Zustände/Bedingungen einer Klasse über ihre Lebensdauer?
+bisher : statisch +2
+neu : dynamische, verhaltensbasierte Regel : Urlaubsanspruch(ShiftEmployee) == Urlaubsanspruch(RegularEmployee) + X    | X =Anzahl der qualifizierenden Nachtschicht-Urlaube ist (N >= 0)
+
+
+-> lässt sich allein in der remainingVacationDays Methode nicht lösen

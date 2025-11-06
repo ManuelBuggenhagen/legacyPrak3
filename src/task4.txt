@@ -1,0 +1,36 @@
+task 4:
+COI: public static final int Employee.BUSINESSDAYS_PER_WEEK = 6;
+-> darf nicht mehr statisch sein, sondern muss für andere Länder flexible sein!
+
+Frage: was schrotten wir, wenn wir diese Zeile anpassen?
+
+Abhängigkeiten:
+- alle Unterklassen von Employee benutzen diesen Wert!
+- RegularEmployee:
+    -remainingVacationDays()
+    -int maxVacationDays = WORKING_DAYS_PER_WEEK * Employee.BUSINESSDAYS_PER_WEEK / Employee.BUSINESSDAYS_PER_MONTH;
+    - Golden Master Tests würden fehlschlagen, weil die berechnung von einer 6 Tage Woche ausgeht
+
+- ShiftEmployee:
+    -remainingVacationDays()
+    -int maxVacationDays = WORKING_DAYS_PER_WEEK * Employee.BUSINESSDAYS_PER_WEEK / Employee.BUSINESSDAYS_PER_MONTH + EXTRADAYS_FOR_SHIFTERS;
+    -Golden Master Tests würden wieder fehlschlagen
+
+- PartTimeEmployee:
+    -weekTimeTable
+    -double[] weekTimeTable = new double[BUSINESSDAYS_PER_WEEK];
+    -Array hat dann weniger Elemente, Out Of Bounds, wenn von einer 6 Tage Woche ausgegangen wird
+
+    -setWorktimeForBusinessday()
+    -if (day < 0 || day >= BUSINESSDAYS_PER_WEEK)
+    - logik verändert sich
+
+    -isWorkingDay(LocalDate date)
+    -Hängt von der Größe und dem Inhalt des weekTimeTable-Arrays ab
+    -int shiftLocalDateToArrayField = date.getDayOfWeek().getValue() - 1;
+
+    -getWorkingDaysPerWeek()
+    -Hängt von der Länge des weekTimeTable-Arrays ab
+    -for(int i=0; i<weekTimeTable.length; i++)
+    -"hidden Change": iteriert dann nur noch über das kürzere Array-> Rückgabewert ändert sich
+

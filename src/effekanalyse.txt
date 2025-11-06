@@ -1,0 +1,28 @@
+task 3:
+
+double[] weekTimeTable:    
+	-hängt von der Konstante Employee.BUSINESSDAYS_PER_WEEK ab
+	-beeinflusst (als Lese-Input) die Logik von getWorkingDaysPerWeek().
+	-beeinflusst (als Lese-Input) die Logik von isWorkingDay(LocalDate date).
+	-wird (durch Schreibzugriff) von setWorktimeForBusinessday() verändert
+
+
+setWorktimeForBusinessday()
+	-abhängig von den externen Inputs int day und double time
+	-abhängig von der Konstante Employee.BUSINESSDAYS_PER_WEEK
+	-abhängig von der Magic Number 10
+	-verändert den Zustand des Feldes weekTimeTable
+	-hat indirekt Einfluss auf die zukünftigen Rückgabewerte von getWorkingDaysPerWeek() und isWorkingDay(LocalDate date)
+
+
+getWorkingDaysPerWeek()
+	-hängt vollständig vom aktuellen Zustand (Inhalt und Länge) des weekTimeTable-Arrays ab
+	-überschreibt (@Override) die Methode aus Oberklasse
+	-beeinflusst die Klassen RegularEmployee und Shiftemployee, da die Methode dort verwendet wird
+
+
+isWorkingDay(LocalDate date)
+	-abhängig von date.getDayOfWeek().getValue()
+	-hängt vollständig vom aktuellen Zustand (Inhalt und Länge) des weekTimeTable-Arrays ab
+	-überschreibt (@Override) die Methode aus Oberklasse
+	-beinflusst die HolidayCalculator Klasse
